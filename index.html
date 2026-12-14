@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Exercício | Meu código pro futuro</title>
+<style>
+:root{--navy:#173b7a;--orange:#f47700;--yellow:#f6b92f;--cream:#fff8ef;--peach:#ffe1cf;--ink:#18345f;--white:#fffdf9;--line:#c6d0dd}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream)}body{overflow:hidden}.shell{height:100vh;min-height:560px;display:flex;flex-direction:column;border:5px solid var(--orange);border-radius:18px;overflow:hidden;background:var(--cream)}
+header{height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:space-between;padding:6px 20px;border-bottom:4px solid var(--orange);gap:16px;background:var(--white)}.brand{display:flex;align-items:center;gap:13px}.logo{font-weight:1000;line-height:.88;font-size:21px;letter-spacing:-.7px}.logo span{color:var(--orange)}.divider{height:35px;width:3px;background:var(--navy);opacity:.7}.guide{font-weight:800;font-size:11px;line-height:1.1;letter-spacing:.5px;text-transform:uppercase}.tagline{background:var(--navy);color:white;border-radius:12px;padding:8px 12px;font-size:11px;font-weight:800;max-width:260px;text-align:center}
+main{flex:1;min-height:0;position:relative}.screen{height:100%;display:none;min-height:0}.screen.active{display:flex}.intro{padding:10px 16px 10px;gap:16px;overflow:hidden;align-items:stretch;display:none;grid-template-columns:minmax(0,1.58fr) minmax(270px,1fr)}.intro.active{display:grid}.intro-copy{width:auto;min-width:0;display:flex;flex-direction:column;justify-content:center}.intro-side{min-width:0;display:flex;flex-direction:column;gap:9px;justify-content:center}.intro-side .art{flex:0 0 auto;width:100%;height:220px;max-height:220px;min-height:0;align-self:stretch;display:flex;align-items:stretch;gap:0;overflow:hidden;border-radius:16px;background:#f47700;border:0;position:relative}.intro-side .art img{width:43%;height:100%;flex:0 0 43%;object-fit:contain;object-position:center center;transform:scaleX(-1);border-radius:14px 0 0 14px;display:block;background:#f47700}.intro-side .art-note{position:relative;inset:auto;flex:1;display:flex;align-items:center;background:#fff0c6;border-left:4px solid var(--orange);border-radius:0 14px 14px 0;font-size:12px;line-height:1.4;padding:14px 15px;color:var(--ink)}.intro-side .ai-panel{margin-top:0;padding:9px 10px}.intro-side .ai-panel h2{font-size:12px;margin-bottom:6px}.intro-side .ai-links{gap:5px}.intro-side .ai-links a{font-size:10px;padding:6px 8px}.intro-side .privacy{margin-top:0;padding:8px 9px;font-size:10px;line-height:1.25}.eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;background:var(--yellow);border-radius:20px;padding:8px 15px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.4px}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.02;margin:13px 0 8px;color:var(--navy);letter-spacing:-.8px}.lead{font-size:15px;line-height:1.45;margin:0 0 12px;max-width:750px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #f1d7c3;border-radius:13px;padding:10px}.num{flex:0 0 30px;height:30px;display:grid;place-items:center;background:var(--peach);border-radius:9px;color:var(--navy);font-weight:900}.step strong{display:block;font-size:12px;margin-bottom:3px}.step p{font-size:11px;line-height:1.3;margin:0}.promptbox{border:2px solid var(--orange);border-radius:15px;padding:11px 13px;background:#fff2e5;margin-top:4px}.prompthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.prompthead strong{font-size:13px}.promptbox blockquote{font-size:12px;line-height:1.4;margin:0;color:#263d60}.copy{border:0;border-radius:20px;background:var(--navy);color:#fff;padding:8px 12px;font-weight:800;font-size:11px;cursor:pointer;white-space:nowrap}.ai-panel{margin-top:10px;background:var(--navy);border-radius:15px;padding:10px 12px;color:#fff}.ai-panel h2{font-size:13px;margin:0 0 8px}.ai-links{display:flex;flex-wrap:wrap;gap:6px}.ai-links a{background:white;color:var(--navy);text-decoration:none;font-size:11px;font-weight:800;border-radius:18px;padding:7px 10px}.ai-links a:hover,.ai-links a:focus{background:var(--yellow)}.privacy{margin-top:9px;padding:9px 11px;background:#fff0c6;border-left:4px solid var(--orange);border-radius:8px;font-size:11px;line-height:1.35}.art{flex:0 0 30%;width:30%;height:min(68vh,500px);max-height:500px;min-width:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden;border-radius:18px;background:var(--orange);position:relative;align-self:center}.art img{height:100%;width:100%;object-fit:contain;object-position:center bottom;display:block}.art-note{position:absolute;bottom:13px;left:13px;right:13px;background:#fff8efed;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:auto;padding-top:10px;min-width:0}.btn{border:0;border-radius:24px;padding:11px 14px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;flex:0 0 auto}.btn.primary{background:var(--navy);color:#fff;box-shadow:0 3px 0 #102b59}.btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}.btn.orange{background:var(--orange);color:#fff}.btn.yellow{background:var(--yellow);color:var(--navy)}
+.work{padding:13px 18px 12px;display:flex;flex-direction:column}.title-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}.title-row h1{font-size:clamp(24px,2.4vw,32px);margin:5px 0 0;color:var(--navy)}.title-row p{font-size:12px;margin:0 0 3px;max-width:440px;line-height:1.35}.form-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:9px;background:var(--navy);padding:9px;border-radius:17px}.field{min-height:0;background:white;border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;border:1px solid #d8e0e9}.field label{font-size:13px;font-weight:900;line-height:1.2;margin-bottom:7px;display:flex;align-items:center;gap:7px}.field .mini{font-size:10px;color:#62738b;margin-bottom:5px}.field textarea{resize:none;width:100%;flex:1;min-height:0;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;font:12px/1.4 Arial,Helvetica,sans-serif;color:#1c3559;background:#fbfcff;outline:none}.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 2px #f4770020}.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}.hint{font-size:10px;line-height:1.35;max-width:48%}.footer .actions{padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;flex:1;min-width:0}.footer .actions .btn{white-space:nowrap;flex:0 0 auto;line-height:1.15}.status{font-size:10px;color:#376c44;font-weight:700;min-height:12px}.hidden{display:none!important}
+
+@media (min-width:851px) and (max-height:760px){.intro{padding:7px 14px;gap:12px;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr)}.intro-side{gap:7px}.intro-side .art{height:190px;max-height:190px;min-height:0}.intro-side .art img{object-position:center center}.intro-side .art-note{font-size:11px;padding:10px 12px;line-height:1.35}.intro-side .ai-panel{padding:7px 9px}.intro-side .ai-panel h2{font-size:11px;margin-bottom:5px}.intro-side .ai-links a{font-size:9px;padding:5px 7px}.intro-side .privacy{font-size:9px;padding:6px 8px}.intro h1{font-size:clamp(26px,2.6vw,36px);margin:8px 0 5px}.lead{font-size:13px;line-height:1.32;margin-bottom:7px}.steps{gap:6px;margin:3px 0 6px}.step{padding:7px;gap:7px}.num{flex-basis:27px;height:27px}.step strong{font-size:11px;margin-bottom:2px}.step p{font-size:10px;line-height:1.2}.promptbox{padding:8px 10px;margin-top:2px}.prompthead{margin-bottom:4px}.prompthead strong{font-size:12px}.promptbox blockquote{font-size:10.5px;line-height:1.3}.copy{padding:7px 10px;font-size:10px}.ai-panel{margin-top:7px;padding:8px 10px}.ai-panel h2{font-size:12px;margin-bottom:6px}.ai-links{gap:5px}.ai-links a{font-size:10px;padding:6px 8px}.privacy{margin-top:6px;padding:7px 9px;font-size:10px;line-height:1.25}.art{height:min(60vh,420px);max-height:420px}.art-note{bottom:9px;left:9px;right:9px;padding:8px 9px;font-size:10px}}
+/* Ajuste de aproveitamento do espaço em telas desktop baixas: preservar legibilidade e ocupar a coluna direita sem deixar um vazio excessivo. */
+@media (min-width:851px) and (max-height:760px){
+  .intro{padding:9px 16px 10px;gap:16px;grid-template-columns:minmax(0,1.58fr) minmax(270px,1fr)}
+  .intro-copy{justify-content:flex-start}
+  .intro-side{justify-content:space-between;gap:10px}
+  .intro-side .art{height:210px;max-height:210px;min-height:0}.intro-side .art img{object-position:center center}
+  .intro-side .art-note{font-size:11px;padding:8px 10px}
+  .intro-side .ai-panel{padding:10px 12px}
+  .intro-side .ai-panel h2{font-size:12px;margin-bottom:7px}
+  .intro-side .ai-links{gap:6px}
+  .intro-side .ai-links a{font-size:10px;padding:7px 9px}
+  .intro-side .privacy{padding:9px 11px;font-size:10px;line-height:1.35}
+  .intro h1{font-size:clamp(29px,2.8vw,39px);margin:10px 0 7px}
+  .lead{font-size:14px;line-height:1.4;margin-bottom:9px}
+  .steps{gap:7px;margin:4px 0 8px}
+  .step{padding:8px;gap:8px}
+  .num{flex-basis:28px;height:28px}
+  .step strong{font-size:11px;margin-bottom:3px}
+  .step p{font-size:10.5px;line-height:1.25}
+  .promptbox{padding:9px 11px;margin-top:3px}
+  .prompthead{margin-bottom:5px}
+  .prompthead strong{font-size:12px}
+  .promptbox blockquote{font-size:11px;line-height:1.35}
+  .copy{padding:7px 10px;font-size:10px}
+  .intro-copy .actions{margin-top:10px;padding-top:0;justify-content:flex-start}
+}
+@media(max-width:850px){body{overflow:auto}.shell{height:auto;min-height:100vh;overflow:visible}.intro{display:none;grid-template-columns:1fr;align-items:stretch}.intro.active{display:grid}.intro-copy{width:100%}.intro-side .art{width:100%;height:auto;min-height:220px;max-height:300px}.intro-side{gap:10px}.screen{height:auto;min-height:calc(100vh - 65px)}.form-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.field{min-height:180px}.work{min-height:calc(100vh - 65px)}.footer{flex-direction:column;align-items:stretch}.hint{max-width:100%}.footer .actions{width:100%;flex-wrap:wrap;justify-content:center;gap:8px}.footer .actions .btn{max-width:100%;white-space:nowrap;flex:0 0 auto}.title-row{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){header{padding:7px 10px}.logo{font-size:17px}.guide{font-size:9px}.tagline{font-size:9px;padding:7px}.steps{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field{min-height:170px}.actions{flex-wrap:wrap}.intro h1{font-size:30px}}
+@media print{body{overflow:visible;background:#fff}.shell{height:auto;min-height:0;border:0;overflow:visible}.shell header{height:45px}.screen{display:none!important}.screen.work{display:flex!important;height:auto;min-height:0;padding:14px 0}.title-row{margin-bottom:10px}.form-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;break-inside:avoid}.field{height:180px;break-inside:avoid}.field textarea{border:1px solid #aaa;background:#fff}.footer .actions,.status{display:none!important}.hint{max-width:100%}}
+
+/* Ajuste final da ilustração: imagem independente, sem moldura e sem texto ao lado */
+.intro-side .art{
+  width:100%; height:auto; max-height:none; min-height:0;
+  flex:0 0 auto; align-self:stretch; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start; gap:8px;
+  overflow:visible; border:0; border-radius:0; background:transparent;
+  position:relative;
+}
+.intro-side .art img{
+  display:block; width:auto; height:clamp(210px, 34vh, 285px);
+  max-width:100%; flex:0 1 auto; object-fit:contain; object-position:center;
+  transform:scaleX(-1); border:0; border-radius:0; background:transparent;
+}
+.intro-side .art-note{
+  position:relative; inset:auto; flex:0 0 auto; width:100%;
+  display:block; align-items:initial; margin:0;
+  background:#fff0c6; border:0; border-left:4px solid var(--orange);
+  border-radius:12px; font-size:11px; line-height:1.35;
+  padding:9px 11px; color:var(--ink);
+}
+@media (min-width:851px) and (max-height:760px){
+  .intro-side .art{height:auto;max-height:none;gap:6px}
+  .intro-side .art img{height:clamp(175px, 29vh, 225px);max-height:none}
+  .intro-side .art-note{font-size:10px;padding:7px 9px}
+}
+
+
+/* Layout padronizado: ilustração em coluna própria à esquerda, como nos outros exercícios. */
+.intro.active{
+  display:grid;
+  grid-template-columns:minmax(150px,.43fr) minmax(0,1.48fr) minmax(235px,.76fr);
+  gap:14px;
+  align-items:stretch;
+  padding:10px 14px;
+}
+.intro > .art{
+  grid-column:1; grid-row:1;
+  width:100%; height:100%; min-width:0; min-height:0; max-height:none;
+  align-self:stretch; justify-self:stretch;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; border:0; border-radius:14px; background:transparent;
+  position:relative;
+}
+.intro > .art img{
+  display:block; width:100%; height:100%; max-width:100%; max-height:100%;
+  flex:1 1 auto; object-fit:contain; object-position:center center;
+  transform:none; border:0; border-radius:0; background:transparent;
+}
+.intro-copy{grid-column:2;grid-row:1;min-width:0;justify-content:flex-start}
+.intro-side{grid-column:3;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.intro-side .ai-panel{margin-top:0;padding:11px 12px}
+.intro-side .ai-panel h2{font-size:12px;line-height:1.3;margin:0 0 8px}
+.intro-side .ai-links{gap:6px}
+.intro-side .ai-links a{font-size:10px;padding:7px 9px;white-space:normal}
+.intro-side .privacy{margin-top:0;padding:9px 10px;font-size:10px;line-height:1.3}
+.side-message{background:#fff0c6;border-left:4px solid var(--orange);border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.4;font-weight:700;color:var(--ink)}
+@media (min-width:851px) and (max-height:760px){
+ .intro.active{grid-template-columns:minmax(140px,.4fr) minmax(0,1.5fr) minmax(225px,.76fr);gap:12px;padding:8px 12px}
+ .intro-copy{justify-content:flex-start}
+ .intro h1{font-size:clamp(27px,2.5vw,36px);margin:8px 0 5px}
+ .lead{font-size:12px;line-height:1.32;margin-bottom:6px}
+ .steps{gap:6px;margin:3px 0 6px}
+ .step{padding:7px;gap:7px}
+ .num{flex-basis:26px;height:26px}
+ .step strong{font-size:10.5px;margin-bottom:2px}
+ .step p{font-size:9.5px;line-height:1.2}
+ .promptbox{padding:8px 9px;margin-top:2px}
+ .prompthead strong{font-size:11px}
+ .promptbox blockquote{font-size:10px;line-height:1.28}
+ .copy{font-size:9px;padding:6px 8px}
+ .intro-side{gap:7px}
+ .side-message{font-size:10px;line-height:1.3;padding:8px 9px}
+ .intro-side .ai-panel{padding:8px 9px}
+ .intro-side .ai-panel h2{font-size:10px;margin-bottom:5px}
+ .intro-side .ai-links{gap:4px}
+ .intro-side .ai-links a{font-size:9px;padding:5px 7px}
+ .intro-side .privacy{font-size:9px;padding:7px 8px;line-height:1.25}
+}
+@media(max-width:850px){
+ .intro.active{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
+ .intro-copy{grid-column:1;grid-row:1}
+ .intro > .art{grid-column:1;grid-row:2;height:260px;min-height:220px;width:100%}
+ .intro-side{grid-column:1;grid-row:3}
+ .intro-side .ai-panel h2{font-size:12px}
+ .intro-side .ai-links a{font-size:11px}
+}
+
+
+/* Ajuste pontual: aproveitar o espaço livre na coluna direita sem encolher o restante. */
+.intro-side{
+  justify-content:space-between !important;
+  gap:14px !important;
+  padding:8px 0;
+}
+.side-message{
+  font-size:14px !important;
+  line-height:1.45 !important;
+  padding:15px 16px !important;
+  border-left-width:5px;
+}
+.intro-side .ai-panel{
+  padding:15px 16px !important;
+  border-radius:17px;
+}
+.intro-side .ai-panel h2{
+  font-size:14px !important;
+  line-height:1.35 !important;
+  margin-bottom:10px !important;
+}
+.intro-side .ai-links{gap:7px !important}
+.intro-side .ai-links a{
+  font-size:11px !important;
+  padding:8px 10px !important;
+}
+.intro-side .privacy{
+  font-size:11px !important;
+  line-height:1.4 !important;
+  padding:12px 13px !important;
+}
+@media (min-width:851px) and (max-height:760px){
+  .intro-side{justify-content:space-between !important;gap:10px !important;padding:4px 0}
+  .side-message{font-size:12px !important;line-height:1.35 !important;padding:10px 12px !important}
+  .intro-side .ai-panel{padding:11px 12px !important}
+  .intro-side .ai-panel h2{font-size:12px !important;margin-bottom:7px !important}
+  .intro-side .ai-links{gap:5px !important}
+  .intro-side .ai-links a{font-size:10px !important;padding:6px 8px !important}
+  .intro-side .privacy{font-size:10px !important;line-height:1.3 !important;padding:8px 10px !important}
+}
+
+
+/* Ajustes de layout: ampliar os campos e usar melhor a altura disponível. */
+@media (min-width:851px){
+  .intro.active{
+    grid-template-columns:minmax(155px,.44fr) minmax(0,1.55fr) minmax(250px,.82fr);
+    gap:16px;
+    padding:12px 16px;
+  }
+  .intro-copy{justify-content:space-evenly}
+  .intro h1{font-size:clamp(32px,3.1vw,43px);margin:10px 0 8px}
+  .lead{font-size:14px;line-height:1.45;margin-bottom:10px}
+  .steps{gap:9px;margin:6px 0 10px}
+  .step{padding:10px;gap:9px}
+  .step strong{font-size:12px}
+  .step p{font-size:11px;line-height:1.35}
+  .promptbox{padding:12px 14px;margin-top:5px}
+  .prompthead strong{font-size:14px}
+  .promptbox blockquote{font-size:12px;line-height:1.45}
+  .copy{font-size:11px;padding:9px 12px}
+  .intro-side{justify-content:space-between !important;gap:14px !important;padding:6px 0}
+  .intro-side .art{height:clamp(210px,32vh,270px);max-height:none}
+  .side-message{font-size:13px !important;line-height:1.45 !important;padding:14px 15px !important}
+  .intro-side .ai-panel{padding:14px 15px !important}
+  .intro-side .ai-panel h2{font-size:13px !important}
+  .intro-side .ai-links a{font-size:11px !important;padding:8px 10px !important}
+  .intro-side .privacy{font-size:10px !important;line-height:1.35 !important;padding:10px 12px !important}
+  .work{min-height:0;padding:14px 18px 13px}
+  .title-row{margin-bottom:12px}
+  .title-row h1{font-size:clamp(27px,2.7vw,35px)}
+  .title-row p{font-size:13px;max-width:470px}
+  .form-grid{flex:1 1 auto;min-height:240px;gap:10px;padding:10px}
+  .field{padding:12px 13px}
+  .field label{font-size:14px;margin-bottom:8px}
+  .field .mini{font-size:11px}
+  .field textarea{font-size:13px;line-height:1.45;padding:11px 12px}
+  .footer{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px}
+  .hint{max-width:100%;font-size:11px;line-height:1.4}
+  .footer .actions{
+    width:100%;flex:0 0 auto;flex-wrap:nowrap;justify-content:center;
+    gap:10px;align-items:center;
+  }
+  .footer .actions .btn{font-size:12px;padding:12px 14px;white-space:nowrap}
+}
+@media (min-width:851px) and (max-height:650px){
+  .intro.active{padding:8px 12px;gap:12px}
+  .intro h1{font-size:clamp(28px,2.6vw,36px);margin:7px 0 5px}
+  .lead{font-size:12px;line-height:1.3;margin-bottom:6px}
+  .steps{gap:6px;margin:3px 0 6px}
+  .step{padding:7px;gap:7px}
+  .step strong{font-size:11px}
+  .step p{font-size:10px;line-height:1.2}
+  .promptbox{padding:8px 10px}
+  .prompthead strong{font-size:12px}
+  .promptbox blockquote{font-size:10px;line-height:1.25}
+  .intro-side .art{height:clamp(170px,27vh,210px)}
+  .side-message{font-size:11px !important;padding:9px 10px !important}
+  .intro-side .ai-panel{padding:9px 10px !important}
+  .intro-side .ai-panel h2{font-size:11px !important;margin-bottom:5px !important}
+  .intro-side .ai-links a{font-size:9px !important;padding:5px 7px !important}
+  .intro-side .privacy{font-size:9px !important;padding:7px 8px !important}
+  .work{padding:8px 14px}
+  .title-row{margin-bottom:7px}
+  .title-row h1{font-size:25px}
+  .title-row p{font-size:11px}
+  .form-grid{min-height:210px;gap:7px;padding:7px}
+  .field{padding:8px 9px}
+  .field label{font-size:12px;margin-bottom:5px}
+  .field textarea{font-size:11px;padding:7px}
+  .footer{gap:6px;padding-top:7px}
+  .hint{font-size:9px}
+  .footer .actions{gap:6px}
+  .footer .actions .btn{font-size:10px;padding:9px 10px}
+}
+@media(max-width:850px){
+  .work{padding:12px}
+  .form-grid{min-height:0}
+  .footer{flex-direction:column;align-items:stretch}
+  .footer .actions{display:flex;flex-wrap:wrap;justify-content:center}
+}
+
+
+/* V12: distribuir o conteúdo da coluna direita na primeira tela, aproveitando a altura disponível. */
+#screen1 .intro-side{
+  justify-content:flex-start !important;
+  align-content:stretch;
+  gap:12px !important;
+  min-height:0;
+}
+#screen1 .side-message{
+  flex:0 0 auto;
+  font-size:14px !important;
+  line-height:1.45 !important;
+  padding:15px 16px !important;
+}
+#screen1 .intro-side .ai-panel{
+  flex:1 1 auto;
+  min-height:145px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin:0 !important;
+  padding:16px 16px !important;
+}
+#screen1 .intro-side .ai-panel h2{
+  font-size:14px !important;
+  line-height:1.4 !important;
+  margin:0 0 12px !important;
+}
+#screen1 .intro-side .ai-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px !important;
+}
+#screen1 .intro-side .ai-links a{
+  font-size:11px !important;
+  line-height:1.25;
+  padding:9px 11px !important;
+}
+#screen1 .intro-side .privacy{
+  flex:0 0 auto;
+  margin:0 !important;
+  padding:12px 14px !important;
+  font-size:11px !important;
+  line-height:1.4 !important;
+}
+@media (min-width:851px) and (max-height:760px){
+  #screen1 .intro-side{gap:9px !important}
+  #screen1 .side-message{font-size:12px !important;line-height:1.35 !important;padding:10px 12px !important}
+  #screen1 .intro-side .ai-panel{min-height:105px;padding:10px 12px !important}
+  #screen1 .intro-side .ai-panel h2{font-size:12px !important;margin-bottom:8px !important}
+  #screen1 .intro-side .ai-links{gap:5px !important}
+  #screen1 .intro-side .ai-links a{font-size:10px !important;padding:6px 8px !important}
+  #screen1 .intro-side .privacy{font-size:10px !important;line-height:1.3 !important;padding:8px 10px !important}
+}
+
+
+/* V13: hierarquia mais clara na coluna direita da primeira tela. */
+#screen1 .intro-side{
+  justify-content:space-between !important;
+  gap:12px !important;
+}
+#screen1 .side-message{
+  font-size:16px !important;
+  line-height:1.45 !important;
+  padding:17px 18px !important;
+}
+#screen1 .intro-side .ai-panel{
+  flex:0 0 auto !important;
+  min-height:0 !important;
+  display:block !important;
+  background:#fff0c6 !important;
+  color:var(--ink) !important;
+  border:2px solid #f47700 !important;
+  border-radius:15px !important;
+  padding:10px 12px !important;
+  box-shadow:none !important;
+}
+#screen1 .intro-side .ai-panel h2{
+  color:var(--ink) !important;
+  font-size:12px !important;
+  line-height:1.3 !important;
+  margin:0 0 7px !important;
+}
+#screen1 .intro-side .ai-links{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  gap:5px !important;
+}
+#screen1 .intro-side .ai-links a{
+  background:#193d7c !important;
+  color:#fff !important;
+  font-size:10px !important;
+  line-height:1.2 !important;
+  padding:6px 9px !important;
+}
+#screen1 .intro-side .ai-links a:hover,
+#screen1 .intro-side .ai-links a:focus{
+  background:#f47700 !important;
+  color:#fff !important;
+}
+#screen1 .intro-side .privacy{
+  flex:0 0 auto !important;
+  margin:0 !important;
+  padding:14px 15px !important;
+  font-size:12px !important;
+  line-height:1.45 !important;
+}
+@media (min-width:851px) and (max-height:760px){
+  #screen1 .intro-side{gap:9px !important}
+  #screen1 .side-message{font-size:14px !important;line-height:1.35 !important;padding:12px 14px !important}
+  #screen1 .intro-side .ai-panel{padding:8px 10px !important}
+  #screen1 .intro-side .ai-panel h2{font-size:11px !important;margin-bottom:5px !important}
+  #screen1 .intro-side .ai-links{gap:4px !important}
+  #screen1 .intro-side .ai-links a{font-size:9px !important;padding:5px 7px !important}
+  #screen1 .intro-side .privacy{font-size:11px !important;line-height:1.3 !important;padding:10px 12px !important}
+}
+
+
+/* V14: remover os grandes intervalos entre os blocos da coluna direita. */
+#screen1 .intro-side{
+  justify-content:flex-start !important;
+  gap:8px !important;
+  padding:4px 0 !important;
+}
+@media (min-width:851px) and (max-height:760px){
+  #screen1 .intro-side{justify-content:flex-start !important;gap:6px !important;padding:2px 0 !important}
+}
+
+
+
+/* V15: preencher a área livre abaixo do aviso, sem deixar um vazio na coluna direita. */
+@media (min-width:851px){
+  #screen1 .intro-side{
+    height:100% !important;
+    min-height:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+  }
+  #screen1 .intro-side .side-message{
+    flex:0 0 auto !important;
+  }
+  #screen1 .intro-side .ai-panel{
+    flex:0 0 auto !important;
+  }
+  #screen1 .intro-side .privacy{
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:14px 15px !important;
+    font-size:12px !important;
+    line-height:1.45 !important;
+    display:block !important;
+  }
+}
+@media (min-width:851px) and (max-height:760px){
+  #screen1 .intro-side{gap:8px !important}
+  #screen1 .intro-side .privacy{
+    padding:11px 13px !important;
+    font-size:11px !important;
+    line-height:1.4 !important;
+  }
+}
+
+
+/* Ajuste final da coluna direita: tipografia proporcional ao conteúdo principal. */
+@media (min-width:851px){
+  #screen1 .intro-side{gap:10px !important; justify-content:space-between !important}
+  #screen1 .side-message{font-size:17px !important; line-height:1.45 !important; padding:16px 18px !important}
+  #screen1 .intro-side .ai-panel{padding:14px 15px !important}
+  #screen1 .intro-side .ai-panel h2{font-size:15px !important; line-height:1.35 !important; margin-bottom:10px !important}
+  #screen1 .intro-side .ai-links{gap:7px !important}
+  #screen1 .intro-side .ai-links a{font-size:12px !important; line-height:1.25 !important; padding:8px 10px !important}
+  #screen1 .intro-side .privacy{font-size:15px !important; line-height:1.5 !important; padding:18px 18px !important; display:flex !important; align-items:center !important;}
+  #screen1 .intro-side .privacy strong{font-size:15px !important}
+}
+@media (min-width:851px) and (max-height:760px){
+  #screen1 .side-message{font-size:16px !important; line-height:1.4 !important; padding:13px 15px !important}
+  #screen1 .intro-side .ai-panel{padding:12px 13px !important}
+  #screen1 .intro-side .ai-panel h2{font-size:14px !important; margin-bottom:8px !important}
+  #screen1 .intro-side .ai-links a{font-size:11px !important; padding:7px 9px !important}
+  #screen1 .intro-side .privacy{font-size:14px !important; line-height:1.45 !important; padding:15px 16px !important}
+  #screen1 .intro-side .privacy strong{font-size:14px !important}
+}
+
+
+/* V17: corrigir a composição do aviso. O rótulo e o texto precisam fluir juntos, alinhados à esquerda. */
+@media (min-width:851px){
+  #screen1 .intro-side .privacy{
+    display:block !important;
+    text-align:left !important;
+    align-items:initial !important;
+    justify-content:initial !important;
+    width:100% !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+  }
+  #screen1 .intro-side .privacy strong{
+    display:block !important;
+    margin:0 0 5px 0 !important;
+    font-size:15px !important;
+    line-height:1.35 !important;
+  }
+}
+@media (min-width:851px) and (max-height:760px){
+  #screen1 .intro-side .privacy strong{font-size:14px !important}
+}
+
+
+
+/* Padronização com o exercício aprovado: cabeçalho da unidade e link para o modelo de respostas. */
+.exercise-header{height:56px!important;flex:0 0 56px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:6px 16px!important;border-bottom:4px solid var(--orange)!important;gap:0!important;background:var(--white)!important}
+.exercise-header .header-sub{font-size:clamp(17px,2vw,23px)!important;line-height:1.15!important;font-weight:1000!important;letter-spacing:.1px!important;color:var(--navy)!important;text-transform:uppercase!important;text-align:left!important;border-right:3px solid var(--navy)!important;padding-right:12px!important;min-height:30px!important;display:flex!important;align-items:center!important}
+.ppt-guidance{background:#fff0c6;border-left:4px solid var(--orange);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.ppt-guidance strong{display:block;margin:0 0 4px;font-size:12px;line-height:1.3}
+.ppt-guidance a{color:var(--navy);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+@media (min-width:851px) and (max-height:760px){.ppt-guidance{font-size:10.5px;line-height:1.3;padding:8px 10px}.ppt-guidance strong{font-size:11px;margin-bottom:3px}}
+@media(max-width:850px){.exercise-header{height:auto!important;min-height:56px!important;flex-basis:auto!important;padding:10px 12px!important}.exercise-header .header-sub{font-size:clamp(14px,3.4vw,19px)!important;min-height:26px!important}}
+
+
+/* Padrão aplicado aos exercícios: nome do exercício no cabeçalho, objetivo e boxes no alto. */
+.exercise-header .header-sub{text-transform:none!important;border-right:0!important;padding-right:0!important;font-size:clamp(19px,2.2vw,25px)!important}
+.intro.active{grid-template-columns:minmax(0,1.5fr) minmax(245px,.82fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:10px 14px!important;align-items:stretch!important}
+.intro-top{grid-column:1/-1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.exercise-objective{margin:0!important;font-size:14px!important;line-height:1.35!important;color:var(--ink);font-weight:700}
+.exercise-objective strong{font-weight:900!important}
+.intro-info-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.intro-info-box{min-width:0;border-radius:11px;padding:9px 12px;font-size:11px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.intro-info-box strong{display:block;font-size:11px;line-height:1.25;margin-bottom:3px;font-weight:900}
+.intro-info-box p{margin:0;font-weight:400}
+.intro-info-box a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.how-box{background:#ffe8d8;border-left:4px solid var(--orange)}
+.ppt-box{background:#eef5ff;border-left:4px solid var(--navy)}
+.intro-copy{grid-column:1!important;grid-row:2!important;min-width:0;overflow:auto;justify-content:flex-start!important}
+.intro-side{grid-column:2!important;grid-row:2!important;min-width:0;overflow:auto;justify-content:flex-start!important;gap:10px!important}
+.intro-copy .steps{margin-top:2px}
+.intro-copy .lead{display:none!important}
+@media (min-width:851px) and (max-height:760px){
+ .intro.active{padding:8px 12px!important;gap:8px 12px!important}
+ .exercise-objective{font-size:12px!important;line-height:1.28!important}
+ .intro-info-grid{gap:8px}
+ .intro-info-box{padding:7px 9px;font-size:10px;line-height:1.25}
+ .intro-info-box strong{font-size:10px;margin-bottom:2px}
+ .intro-copy .steps{gap:5px!important;margin:2px 0 5px!important}
+ .intro-copy .step{padding:6px 7px!important}
+ .intro-copy .step p{font-size:10px!important;line-height:1.22!important}
+ .intro-copy .promptbox{padding:7px 9px!important;margin-top:3px!important}
+ .intro-copy .promptbox blockquote{font-size:10px!important;line-height:1.25!important}
+}
+@media(max-width:850px){
+ .intro.active{display:flex!important;flex-direction:column!important;overflow-y:auto!important;gap:10px!important;padding:12px!important}
+ .intro-top,.intro-copy,.intro-side{width:100%;overflow:visible!important}
+ .intro-info-grid{grid-template-columns:1fr;gap:8px}
+ .exercise-objective{font-size:14px!important}
+ .intro-info-box{font-size:12px;padding:10px 12px}
+ .intro-info-box strong{font-size:12px}
+ .intro-copy .steps{gap:8px!important}
+ .intro-copy .step p{font-size:11px!important;line-height:1.35!important}
+}
+
+</style>
+<style id="criativos-em-acao-identidade-compartilhada-e-sem-cortes">
+/* Identidade visual do exercício, sem nome do curso no cabeçalho. */
+:root{--navy:#123477!important;--navy-dark:#0b2456!important;--orange:#f36b08!important;--orange-deep:#e95700!important;--yellow:#ffc21c!important;--cream:#fff8ef!important;--paper:#fffdf9!important;--cyan:#32b9e8!important;--ink:#132c5c!important;--muted:#4b5c79!important;--line:#b7c4d3!important;}
+html,body{font-family:"Itaú Text Pro",Arial,Helvetica,sans-serif!important;color:var(--ink)!important;background:var(--cream)!important;}
+h1,h2,h3,.brand,.header-sub,.site-header .header-sub,.guide,.title-row h1,.intro-heading h1,.network-map-title,.question-head label{font-family:"Itaú Display Pro",Arial,Helvetica,sans-serif!important;font-weight:800!important;letter-spacing:0!important;}
+p,label,textarea,input,button,.footer-note,.status,.intro-support{font-family:"Itaú Text Pro",Arial,Helvetica,sans-serif!important;}
+.site-header,.exercise-header,header{background:var(--navy)!important;color:#fff!important;border-color:var(--orange)!important;}
+.site-header .header-sub,.site-header .brand,.site-header .brand-blue,.site-header .brand-orange,header .guide,header .logo{color:#fff!important;}
+.intro-info-box,.intro-support,.ppt-guidance,.guidance-box{background:#dff2ff!important;border-color:var(--cyan)!important;}
+.kicker,.step-number,.step-num,.question-icon{background:var(--yellow)!important;color:var(--navy)!important;}
+.promptbox,.prompt-box,.command-box{background:var(--paper)!important;border-color:var(--orange)!important;}
+button,.btn,.primary{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important;}
+button:hover,.btn:hover,.primary:hover{background:var(--orange)!important;border-color:var(--orange)!important;}
+/* Evita cortes: a altura cresce conforme o conteúdo; em telas menores a página pode rolar. */
+@media screen{
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;}
+ .shell,.page{height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;border-radius:0!important;}
+ main,.screen,.work,.work-area,.panel-content,.panel-content form,.table-wrap,.panel-frame,#networkForm{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;}
+ .screen{display:none;}
+ .screen.active{display:flex;}
+ .intro.active,#screen1.intro.active{display:grid!important;overflow:visible!important;align-content:start!important;}
+ .intro-copy,.intro-side{min-height:0!important;}
+ .table-wrap{overflow-x:auto!important;}
+ .exercise-table{height:auto!important;min-width:0!important;}
+ .exercise-table tbody tr,.question-card{height:auto!important;min-height:0!important;overflow:visible!important;}
+ textarea,.question-card textarea{height:auto!important;min-height:76px!important;max-height:none!important;flex:0 0 auto!important;resize:vertical!important;overflow:auto!important;}
+ .actions{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;padding:10px 12px 14px!important;}
+ .actions button,.actions .btn{width:auto!important;min-height:40px!important;}
+ .footer-note,.status{flex:0 0 auto!important;display:block!important;}
+}
+@media screen and (max-width:700px){
+ .intro.active,#screen1.intro.active{grid-template-columns:minmax(0,1fr)!important;}
+ .work-area{display:flex!important;flex-direction:column!important;}
+ .panel-frame{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;}
+ .question-card textarea{min-height:90px!important;}
+}
+</style></head>
+<body>
+<div class="shell">
+<header class="exercise-header"><div class="brand-lockup"><span class="exercise-pill">EXERCÍCIO 5</span><h1 class="exercise-name">Meu código pro futuro</h1></div></header>
+<main>
+<section aria-label="Introdução do exercício" class="screen intro active" id="screen1">
+<div class="intro-top">
+<p class="exercise-objective"><strong>Use uma ferramenta de inteligência artificial como apoio para pesquisar caminhos de formação e possibilidades de trabalho.</strong></p>
+<div class="intro-info-grid">
+<div class="intro-info-box how-box"><strong>Como fazer a atividade</strong><p>Na videoaula, a criativa Amanda Lins dá a dica de como usar a inteligência artificial (IA) para estruturar um plano de aprendizagem. Vamos testar?! Siga estas etapas.</p></div>
+<div class="intro-info-box ppt-box"><strong>Registre suas respostas no Google Apresentações</strong><p>Depois de filtrar as sugestões da IA, organize as informações e registre suas respostas no <a href="https://docs.google.com/presentation/u/0/d/1i9gPqhtezHJKB6JBHRi_SaLcVys7N1ToeUJ6XqAutCU/edit" rel="noopener noreferrer" target="_blank">Google Apresentações</a>.</p></div>
+</div>
+</div>
+<div class="intro-copy">
+<div class="steps">
+<div class="step"><div class="num">01</div><div><strong>Insira este comando (prompt) na ferramenta que você costuma usar</strong><p>Troque o trecho entre colchetes pela área ou profissão de seu interesse.</p></div></div>
+<div class="step"><div class="num">02</div><div><strong>A partir dos resultados, faça um filtro</strong><p>Organize as informações conforme o exemplo apresentado na próxima tela.</p></div></div>
+</div>
+<div class="promptbox"><div class="prompthead"><strong>Copie este comando (prompt)</strong><button class="copy" id="copyPrompt" type="button">⧉ Copiar comando</button></div><blockquote id="promptText">Tenho interesse em trabalhar com [área ou profissão]. Considere que estou começando e quero construir um plano de aprendizagem. Sugira conhecimentos básicos, habilidades técnicas e socioemocionais importantes, cursos livres e cursos técnicos relacionados, possibilidades de graduação, projetos práticos que eu possa desenvolver e formas de encontrar oportunidades de trabalho e renda. Organize um plano de seis meses, com etapas realistas. Indique quais informações precisam ser verificadas em fontes oficiais.</blockquote>
+</div>
+<div class="actions"><button class="btn primary" id="goNext" type="button">Continuar para organizar meu plano →</button></div>
+</div>
+<aside class="intro-side">
+<div class="ai-panel"><h2>Caso você ainda não utilize nenhuma IA, listamos estas opções:</h2><div class="ai-links">
+<a href="https://chat.maritaca.ai/" rel="noopener" target="_blank">Maritaca AI ↗</a>
+<a href="https://amazoniaia.com.br/" rel="noopener" target="_blank">Amazônia IA ↗</a>
+<a href="https://copuchat.latamgpt.org/" rel="noopener" target="_blank">Copuchat ↗</a>
+<a href="https://chat.deepseek.com/" rel="noopener" target="_blank">DeepSeek ↗</a>
+<a href="https://gemini.google.com/app" rel="noopener" target="_blank">Google Gemini ↗</a>
+<a href="https://chatgpt.com/" rel="noopener" target="_blank">ChatGPT ↗</a>
+<a href="https://claude.ai/new" rel="noopener" target="_blank">Claude ↗</a>
+</div></div>
+<div class="privacy"><strong>Importante:</strong> não compartilhe senhas, documentos, dados bancários ou informações pessoais sensíveis em ferramentas de inteligência artificial. Verifique as respostas e confirme os nomes dos cursos e os requisitos diretamente nas instituições.</div>
+</aside>
+</section>
+<section aria-label="Registro do plano de aprendizagem" class="screen work" id="screen2">
+<div class="title-row"><div><h1>Organize as informações</h1></div><p>A partir dos resultados, faça um filtro e organize as informações, conforme o exemplo.</p></div>
+<div class="form-grid">
+<div class="field"><label for="area">Área ou profissão de interesse</label><textarea id="area" placeholder="Jogos digitais"></textarea></div>
+<div class="field"><label for="learn">O que preciso aprender?</label><textarea id="learn" placeholder="Lógica de programação e uma linguagem (como C# ou C++), além de matemática vetorial (posição, colisão).
+
+Dominar um motor de jogo como Unity ou Unreal.
+
+Saber trabalhar em equipe e comunicar ideias."></textarea></div>
+<div class="field"><label for="study">Onde estudar?</label><textarea id="study" placeholder="Instituto Federal do Rio Grande do Norte
+Curso Técnico Integrado em Programação de Jogos Digitais"></textarea></div>
+<div class="field"><label for="practice">Como praticar?</label><textarea id="practice" placeholder="Recrie clones simples (ex.: Pong, Breakout) e depois crie um projeto pequeno e completo (menu, fases, som) para publicar no itch.io.
+
+Participe de maratonas de criação de jogos."></textarea></div>
+<div class="field"><label for="jobs">Onde pesquisar vagas de trabalho na área?</label><textarea id="jobs" placeholder="LinkedIn - usar filtros para &quot;Jogo&quot; ou &quot;Game&quot; e nível &quot;Júnior&quot; ou &quot;Estágio&quot;. É possível encontrar vagas remotas e presenciais.
+
+Sites como Trampos.co e Coodesh costumam listar oportunidades para iniciantes e freelancers na área criativa."></textarea></div>
+<div class="field"><label for="business">Possibilidades de empreender na área?</label><textarea id="business" placeholder="Criar jogos próprios com baixo orçamento usando motores de criação gratuitos (como Unity e Unreal) e gerar renda por meio de venda direta (em plataformas como Steam e itch.io) ou modelos gratuitos com compras internas (free-to-play).
+
+Desenvolver soluções sob medida para empresas (educação, saúde, treinamento) ou prestar serviços de consultoria e prototipagem para outros estúdios."></textarea></div>
+</div>
+<div class="footer"><div><div class="hint">Registre suas respostas no Google Apresentações. Use o exemplo de jogos digitais como referência e organize as informações com suas próprias palavras.</div><div aria-live="polite" class="status" id="status"></div></div><div class="actions"><button class="btn secondary" id="goBack" type="button">← Voltar</button><button class="btn yellow" id="clearBtn" type="button">↻ Limpar respostas</button><button class="btn primary" id="saveBtn" type="button">▣ Salvar e continuar depois</button><button class="btn orange" id="pdfBtn" type="button">▤ Gerar PDF do meu plano</button></div></div>
+</section>
+</main>
+</div>
+<script>
+const STORAGE_KEY='criativos_meu_codigo_pro_futuro_v1';
+const ids=['area','learn','study','practice','jobs','business'];
+const screen1=document.getElementById('screen1'),screen2=document.getElementById('screen2'),statusEl=document.getElementById('status');
+function showScreen(which){screen1.classList.toggle('active',which===1);screen2.classList.toggle('active',which===2);if(which===2)loadSaved();}
+function getData(){const o={};ids.forEach(id=>o[id]=document.getElementById(id).value);return o;}
+function save(showMessage=true){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(getData()));if(showMessage){statusEl.textContent='Respostas salvas neste navegador. Você pode voltar e continuar depois.';}}catch(e){statusEl.textContent='Não foi possível salvar automaticamente neste navegador. Gere um PDF para guardar uma cópia.';}}
+function loadSaved(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');ids.forEach(id=>{const el=document.getElementById(id);if(data[id]!==undefined && !el.value)el.value=data[id];});}catch(e){}}
+document.getElementById('goNext').addEventListener('click',()=>showScreen(2));document.getElementById('goBack').addEventListener('click',()=>{save(false);showScreen(1)});
+ids.forEach(id=>document.getElementById(id).addEventListener('input',()=>save(false)));
+document.getElementById('saveBtn').addEventListener('click',()=>save(true));
+document.getElementById('clearBtn').addEventListener('click',()=>{if(confirm('Quer apagar todas as respostas deste exercício?')){ids.forEach(id=>document.getElementById(id).value='');localStorage.removeItem(STORAGE_KEY);statusEl.textContent='Respostas apagadas. Você pode começar novamente.';}});
+document.getElementById('pdfBtn').addEventListener('click',()=>{save(false);window.print()});
+document.getElementById('copyPrompt').addEventListener('click',async()=>{const text=document.getElementById('promptText').innerText;try{await navigator.clipboard.writeText(text);document.getElementById('copyPrompt').textContent='✓ Comando copiado';}catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById('promptText'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);document.getElementById('copyPrompt').textContent='Selecione e copie';}});
+loadSaved();
+</script>
+<style>
+/* Correção de identidade e ocupação da tela: título completo e layout em grade, sem espaços artificiais. */
+:root{--navy:#123477!important;--navy-dark:#0b2456!important;--orange:#f36b08!important;--yellow:#ffc21c!important;--cream:#fff8ef!important;--paper:#fffdf9!important;--cyan:#32b9e8!important;--ink:#132c5c!important;}
+html,body{margin:0!important;width:100%;min-height:100%!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;background:var(--cream)!important;font-family:Arial,Helvetica,sans-serif!important;}
+.shell{width:100%;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;border:5px solid var(--orange)!important;border-radius:16px!important;background:var(--cream)!important;display:flex!important;flex-direction:column!important;}
+header.exercise-header{height:auto!important;min-height:76px!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;padding:12px 22px!important;background:var(--navy)!important;border-bottom:5px solid var(--orange)!important;color:#fff!important;}
+.brand-lockup{display:flex;align-items:center;gap:18px;width:100%;min-width:0;}
+.brand-logo{font-weight:1000;font-size:18px;line-height:.9;letter-spacing:-.7px;color:#fff;white-space:nowrap;display:flex;flex-direction:column;gap:3px;}
+.brand-logo span{font-size:16px;color:var(--orange);}
+.brand-divider{width:3px;height:38px;background:#fff;opacity:.9;flex:0 0 3px;}
+.exercise-pill{display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--navy);font-weight:900;font-size:13px;border-radius:24px;padding:8px 16px;white-space:nowrap;}
+.exercise-name{font-size:clamp(21px,2.4vw,32px)!important;line-height:1.1!important;margin:0!important;color:#fff!important;font-weight:900!important;letter-spacing:-.5px!important;}
+main{width:100%;height:auto!important;min-height:0!important;flex:1 0 auto!important;position:relative;}
+.screen{display:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
+#screen1.intro.active{display:grid!important;grid-template-columns:minmax(0,1.58fr) minmax(290px,1fr)!important;grid-template-rows:auto auto!important;align-content:start!important;gap:12px!important;padding:14px!important;overflow:visible!important;}
+#screen1 .intro-top{grid-column:1/-1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0!important;}
+.exercise-objective{font-size:clamp(16px,1.5vw,20px)!important;line-height:1.3!important;margin:0!important;color:var(--navy)!important;}
+.intro-info-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;}
+.intro-info-box{padding:12px 14px!important;border-radius:13px!important;min-width:0!important;line-height:1.35!important;}
+.intro-info-box strong{display:block;font-size:14px!important;margin-bottom:4px!important;}
+.intro-info-box p{font-size:12px!important;line-height:1.35!important;margin:0!important;}
+.how-box{background:#fff0dc!important;border-left:5px solid var(--orange)!important;}
+.ppt-box{background:#dff2ff!important;border-left:5px solid var(--cyan)!important;}
+#screen1 .intro-copy{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:9px!important;min-width:0!important;overflow:visible!important;}
+#screen1 .steps{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0!important;}
+#screen1 .step{display:flex!important;align-items:flex-start!important;gap:9px!important;padding:11px!important;background:#fff!important;border:1px solid #d8e0eb!important;border-radius:13px!important;min-width:0!important;}
+#screen1 .num{flex:0 0 32px!important;height:32px!important;border-radius:9px!important;background:var(--yellow)!important;color:var(--navy)!important;font-size:15px!important;}
+#screen1 .step strong{font-size:12px!important;line-height:1.25!important;margin-bottom:4px!important;}
+#screen1 .step p{font-size:11px!important;line-height:1.35!important;margin:0!important;}
+#screen1 .promptbox{margin:0!important;padding:13px!important;border:2px solid var(--orange)!important;border-radius:14px!important;background:var(--paper)!important;}
+#screen1 .prompthead{margin-bottom:8px!important;}
+#screen1 .prompthead strong{font-size:14px!important;}
+#screen1 .promptbox blockquote{font-size:12px!important;line-height:1.45!important;}
+#screen1 .intro-side{grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;overflow:visible!important;}
+#screen1 .ai-panel{margin:0!important;padding:14px!important;background:var(--yellow)!important;color:var(--navy)!important;border:2px solid var(--orange)!important;border-radius:14px!important;}
+#screen1 .ai-panel h2{font-size:14px!important;line-height:1.3!important;margin:0 0 10px!important;}
+#screen1 .ai-links{display:flex!important;flex-wrap:wrap!important;gap:7px!important;}
+#screen1 .ai-links a{font-size:11px!important;padding:8px 10px!important;background:var(--navy)!important;color:#fff!important;border-radius:20px!important;}
+#screen1 .privacy{margin:0!important;padding:13px 14px!important;font-size:12px!important;line-height:1.4!important;background:#dff2ff!important;border-left:5px solid var(--cyan)!important;border-radius:12px!important;}
+#screen1 .actions{margin:0!important;padding:2px 0 0!important;justify-content:flex-start!important;}
+.btn.primary{background:var(--orange)!important;color:#fff!important;border:0!important;border-radius:22px!important;padding:12px 18px!important;font-size:13px!important;}
+/* Tela de registro: título explícito e campos em grade, sem esconder conteúdo. */
+#screen2.work.active{display:flex!important;flex-direction:column!important;gap:12px!important;padding:14px!important;overflow:visible!important;}
+#screen2 .title-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;flex-wrap:wrap!important;margin:0!important;}
+#screen2 .eyebrow{background:var(--yellow)!important;color:var(--navy)!important;}
+#screen2 .title-row h1{font-size:clamp(23px,2.5vw,32px)!important;margin:6px 0 0!important;color:var(--navy)!important;}
+#screen2 .title-row p{max-width:440px!important;margin:0!important;font-size:13px!important;line-height:1.4!important;}
+#screen2 .form-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;}
+#screen2 .field{padding:12px!important;border:1px solid #d7e0ed!important;border-top:4px solid var(--orange)!important;border-radius:12px!important;background:#fff!important;min-width:0!important;}
+#screen2 .field label{display:block!important;font-size:13px!important;line-height:1.3!important;font-weight:800!important;margin-bottom:7px!important;color:var(--navy)!important;}
+#screen2 textarea{width:100%!important;min-height:90px!important;height:90px!important;resize:vertical!important;border:1px solid #bdcce0!important;border-radius:8px!important;padding:9px!important;font-size:12px!important;line-height:1.4!important;background:#fffdf9!important;color:var(--ink)!important;}
+#screen2 .footer{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin:0!important;}
+#screen2 .hint{max-width:620px!important;font-size:11px!important;line-height:1.4!important;}
+#screen2 .actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin:0!important;padding:0!important;}
+#screen2 .actions button{font-size:11px!important;padding:10px 12px!important;border-radius:20px!important;}
+@media(max-width:850px){#screen1.intro.active{grid-template-columns:minmax(0,1fr)!important;}#screen1 .intro-copy{grid-column:1!important;grid-row:2!important;}#screen1 .intro-side{grid-column:1!important;grid-row:3!important;}#screen2 .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:560px){header.exercise-header{padding:10px!important}.brand-lockup{gap:9px!important;flex-wrap:wrap!important}.brand-logo{font-size:14px!important}.brand-logo span{font-size:13px!important}.brand-divider{height:30px!important}.exercise-pill{font-size:10px!important;padding:6px 9px!important}.exercise-name{font-size:19px!important}#screen1 .intro-info-grid,#screen1 .steps{grid-template-columns:1fr!important}#screen2 .form-grid{grid-template-columns:1fr!important}#screen2 textarea{min-height:100px!important;height:100px!important}}
+</style>
+<style id="padrao-cabecalho-comum">
+/* Alinhamento ao padrão visual mostrado nos outros exercícios */
+.shell{border:0!important;border-top:4px solid var(--orange)!important;border-radius:0!important;}
+header.exercise-header{min-height:50px!important;height:auto!important;padding:5px 14px 6px!important;background:var(--cream)!important;color:var(--navy)!important;border:0!important;border-bottom:4px solid var(--orange)!important;justify-content:flex-start!important;}
+header.exercise-header .brand-lockup{display:block!important;width:100%!important;}
+header.exercise-header .exercise-pill{display:none!important;}
+header.exercise-header .exercise-name{display:block!important;margin:0!important;color:var(--navy)!important;text-transform:uppercase!important;font-size:clamp(23px,2.25vw,30px)!important;line-height:1.1!important;font-weight:900!important;letter-spacing:.2px!important;}
+#screen1.intro.active{padding:7px 12px 12px!important;gap:10px!important;}
+#screen1 .intro-top{gap:7px!important;}
+#screen1 .exercise-objective{font-size:13px!important;line-height:1.25!important;font-weight:400!important;color:#152f60!important;margin:0!important;}
+#screen1 .exercise-objective strong{font-weight:900!important;}
+#screen1 .intro-info-grid{grid-template-columns:1.15fr 1fr!important;gap:8px!important;}
+#screen1 .intro-info-box{padding:7px 10px!important;border-radius:10px!important;}
+#screen1 .intro-info-box strong{font-size:10px!important;margin-bottom:2px!important;}
+#screen1 .intro-info-box p{font-size:10px!important;line-height:1.25!important;}
+#screen1 .how-box{background:#ffe8dc!important;border-left:0!important;}
+#screen1 .ppt-box{background:#e4f4ff!important;border-left:0!important;}
+@media(max-width:700px){header.exercise-header .exercise-name{font-size:22px!important;}#screen1 .intro-info-grid{grid-template-columns:1fr!important;}}
+</style>
+
+
+<style id="ajuste-introducao-mais-presente">
+/* Ajuste de composição: ampliar a introdução e aproveitar a altura útil da tela. */
+@media (min-width:851px) and (min-height:520px){
+  #screen1.intro.active{
+    min-height:calc(100vh - 58px)!important;
+    box-sizing:border-box!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    align-content:stretch!important;
+    gap:12px 14px!important;
+    padding:10px 12px 14px!important;
+  }
+  #screen1 .intro-top{gap:10px!important}
+  #screen1 .exercise-objective{font-size:15px!important;line-height:1.4!important;font-weight:500!important}
+  #screen1 .intro-info-grid{gap:12px!important}
+  #screen1 .intro-info-box{padding:12px 14px!important;min-height:66px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+  #screen1 .intro-info-box strong{font-size:12px!important;line-height:1.3!important;margin-bottom:5px!important}
+  #screen1 .intro-info-box p{font-size:11.5px!important;line-height:1.4!important}
+  #screen1 .intro-copy{height:100%!important;display:flex!important;flex-direction:column!important;gap:11px!important;min-height:0!important}
+  #screen1 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #screen1 .step{min-height:76px!important;box-sizing:border-box!important;padding:11px 12px!important;align-items:flex-start!important}
+  #screen1 .num{flex-basis:36px!important;height:36px!important;font-size:16px!important}
+  #screen1 .step strong{font-size:13px!important;line-height:1.3!important;margin-bottom:4px!important}
+  #screen1 .step p{font-size:11.5px!important;line-height:1.4!important}
+  #screen1 .promptbox{flex:1 1 auto!important;min-height:142px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:14px!important;box-sizing:border-box!important}
+  #screen1 .prompthead{margin-bottom:10px!important}
+  #screen1 .prompthead strong{font-size:15px!important}
+  #screen1 .promptbox blockquote{font-size:13px!important;line-height:1.5!important;margin-top:0!important}
+  #screen1 .actions{margin-top:auto!important;padding-top:0!important}
+  #screen1 .btn.primary{font-size:14px!important;padding:13px 20px!important;min-height:46px!important}
+  #screen1 .intro-side{height:100%!important;display:flex!important;flex-direction:column!important;gap:12px!important;min-height:0!important}
+  #screen1 .ai-panel{padding:16px!important}
+  #screen1 .ai-panel h2{font-size:15px!important;line-height:1.4!important;margin-bottom:12px!important}
+  #screen1 .ai-links{gap:8px!important}
+  #screen1 .ai-links a{font-size:12px!important;padding:9px 11px!important}
+  #screen1 .privacy{flex:1 1 auto!important;min-height:130px!important;box-sizing:border-box!important;padding:16px 18px!important;font-size:14px!important;line-height:1.5!important;display:block!important}
+  #screen1 .privacy strong{font-size:14px!important;margin-bottom:7px!important}
+}
+@media (min-width:851px) and (max-height:519px){
+  #screen1.intro.active{min-height:0!important;grid-template-rows:auto auto!important}
+  #screen1 .intro-info-box{padding:8px 10px!important}
+  #screen1 .step{min-height:64px!important}
+  #screen1 .promptbox{min-height:120px!important}
+}
+@media(max-width:850px){
+  #screen1 .exercise-objective{font-size:15px!important;line-height:1.45!important}
+  #screen1 .intro-info-box{padding:11px 12px!important}
+  #screen1 .intro-info-box strong{font-size:12px!important}
+  #screen1 .intro-info-box p{font-size:12px!important;line-height:1.4!important}
+  #screen1 .step{min-height:70px!important}
+  #screen1 .step strong{font-size:13px!important}
+  #screen1 .step p{font-size:12px!important;line-height:1.4!important}
+  #screen1 .promptbox blockquote{font-size:13px!important;line-height:1.5!important}
+}
+</style>
+
+
+<style id="corrige-espacos-vazios-14dez">
+/* Remove o alongamento artificial dos painéis: cada bloco acompanha o conteúdo. */
+@media (min-width:851px) and (min-height:520px){
+  #screen1.intro.active{
+    min-height:0!important; height:auto!important;
+    grid-template-rows:auto auto!important;
+    align-content:start!important;
+    gap:12px 14px!important;
+  }
+  #screen1 .intro-copy, #screen1 .intro-side{
+    height:auto!important; min-height:0!important;
+    align-self:start!important;
+  }
+  #screen1 .promptbox{
+    flex:0 0 auto!important; height:auto!important; min-height:0!important;
+    justify-content:flex-start!important;
+  }
+  #screen1 .actions{margin-top:0!important; padding-top:0!important;}
+  #screen1 .privacy{
+    flex:0 0 auto!important; height:auto!important; min-height:0!important;
+    align-self:stretch!important;
+  }
+}
+</style>
+
+
+<style id="tipografia-ampliada-para-aproveitar-a-tela">
+/* Prioriza legibilidade e dá mais presença ao conteúdo, sem esticar cartões vazios. */
+#screen1 .exercise-objective{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.4!important;font-weight:800!important;}
+#screen1 .intro-info-box{padding:12px 14px!important;}
+#screen1 .intro-info-box strong{font-size:14px!important;line-height:1.35!important;margin-bottom:5px!important;}
+#screen1 .intro-info-box p{font-size:13px!important;line-height:1.5!important;}
+#screen1 .step{padding:13px 14px!important;gap:10px!important;}
+#screen1 .num{flex-basis:38px!important;height:38px!important;font-size:17px!important;}
+#screen1 .step strong{font-size:15px!important;line-height:1.35!important;margin-bottom:5px!important;}
+#screen1 .step p{font-size:13px!important;line-height:1.5!important;}
+#screen1 .promptbox{padding:16px!important;}
+#screen1 .prompthead strong{font-size:17px!important;line-height:1.35!important;}
+#screen1 .promptbox blockquote{font-size:14px!important;line-height:1.6!important;}
+#screen1 .ai-panel{padding:16px!important;}
+#screen1 .ai-panel h2{font-size:16px!important;line-height:1.4!important;margin-bottom:12px!important;}
+#screen1 .ai-links{gap:8px!important;}
+#screen1 .ai-links a{font-size:13px!important;padding:9px 12px!important;}
+#screen1 .privacy{padding:16px 18px!important;font-size:14px!important;line-height:1.55!important;}
+#screen1 .privacy strong{font-size:15px!important;}
+#screen1 .btn.primary{font-size:15px!important;padding:14px 21px!important;}
+@media(max-width:850px){
+ #screen1 .exercise-objective{font-size:16px!important;}
+ #screen1 .intro-info-box p,#screen1 .step p{font-size:13px!important;}
+ #screen1 .promptbox blockquote{font-size:14px!important;}
+}
+@media(max-width:560px){
+ #screen1 .intro-info-box strong{font-size:14px!important;}
+ #screen1 .intro-info-box p,#screen1 .step p{font-size:13px!important;}
+ #screen1 .step strong{font-size:15px!important;}
+ #screen1 .privacy{font-size:14px!important;}
+}
+</style>
+
+</body></html>
